@@ -1,0 +1,25 @@
+# Runtime
+alembic>=1.13,<2
+asyncpg>=0.29,<1
+fastapi>=0.115,<1
+httpx>=0.27,<1
+phonenumbers>=8.13,<10
+pillow>=10,<13
+pydantic-settings>=2.5,<3
+pymupdf>=1.24,<2
+pypdf>=5,<7
+python-docx>=1.1,<2
+python-multipart>=0.0.12,<1
+pytesseract>=0.3.13,<1
+sqlalchemy[asyncio]>=2.0,<3
+uvicorn[standard]>=0.30,<1
+
+# Tests and development checks
+hypothesis>=6.100,<7
+mypy>=1.11,<2
+pytest>=8.3,<9
+pytest-asyncio>=0.24,<1
+pytest-cov>=5,<7
+reportlab>=4.2,<5
+ruff>=0.6,<1
+types-python-dateutil>=2.9

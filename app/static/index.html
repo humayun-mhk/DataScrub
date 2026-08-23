@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Privacy-first statement scrubbing and budget analysis" />
+    <title>DataScrub</title>
+    <link rel="stylesheet" href="/static/styles.css?v=3" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="DataScrub home">
+          <span class="brand-mark" aria-hidden="true">DS</span>
+          <span>DataScrub</span>
+        </a>
+        <div class="privacy-note">
+          <span class="privacy-dot" aria-hidden="true"></span>
+          <span>Raw files stay server-side. Only leak-checked text reaches Groq.</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero" aria-labelledby="page-title">
+        <h1 id="page-title">Scrub and analyze statements safely.</h1>
+      </section>
+
+      <section class="card" aria-labelledby="upload-title">
+        <div class="card-heading">
+          <span class="step" aria-hidden="true">01</span>
+          <div>
+            <h2 id="upload-title">Upload statements</h2>
+            <p>Select one or more statement files.</p>
+          </div>
+        </div>
+
+        <form id="upload-form">
+          <div class="upload-field">
+            <input
+              id="files"
+              class="visually-hidden"
+              name="files"
+              type="file"
+              accept=".pdf,.docx,.csv,.txt"
+              multiple
+            />
+            <label class="file-trigger" for="files">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <strong>Select statement files</strong>
+              <span>PDF, DOCX, CSV, or TXT</span>
+              <span class="browse-button">Browse files</span>
+            </label>
+            <p id="file-selection" class="file-selection">No files selected</p>
+          </div>
+
+          <div class="actions">
+            <button id="upload-button" type="submit">Upload and scrub</button>
+            <button id="clear-button" type="button" class="secondary">Clear</button>
+          </div>
+        </form>
+
+        <div class="status-bar">
+          <span class="status-dot" aria-hidden="true"></span>
+          <p id="status" class="status" role="status" aria-live="polite">Ready to upload.</p>
+        </div>
+        <ul id="file-list" class="file-list"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="output-title">
+        <div class="card-heading card-heading-row">
+          <div class="heading-group">
+            <span class="step" aria-hidden="true">02</span>
+            <div>
+              <h2 id="output-title">Scrubbed output</h2>
+              <p>Review the combined, leak-checked text.</p>
+            </div>
+          </div>
+          <div class="actions compact">
+            <button id="copy-output" type="button" class="secondary" disabled>Copy</button>
+            <button id="download-output" type="button" class="secondary" disabled>Download</button>
+          </div>
+        </div>
+        <pre id="combined-output" tabindex="0">Upload files to see combined scrubbed text.</pre>
+      </section>
+
+      <section class="card" aria-labelledby="analysis-title">
+        <div class="card-heading card-heading-row">
+          <div class="heading-group">
+            <span class="step" aria-hidden="true">03</span>
+            <div>
+              <h2 id="analysis-title">Analysis and chat</h2>
+              <p>Get verified insights and ask grounded questions.</p>
+            </div>
+          </div>
+          <button id="analyze-button" type="button" disabled>Analyze with Groq</button>
+        </div>
+
+        <div id="analysis-result" class="analysis" hidden></div>
+
+        <div id="messages" class="messages" aria-live="polite">
+          <p class="empty-state">Your analysis and chat will appear here.</p>
+        </div>
+
+        <form id="chat-form" class="chat-form">
+          <label for="question">Ask about your statements</label>
+          <div class="chat-row">
+            <textarea
+              id="question"
+              rows="2"
+              maxlength="4000"
+              placeholder="For example: What were my largest expenses?"
+              disabled
+            ></textarea>
+            <button id="send-button" type="submit" disabled>Send</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>DataScrub processes raw files locally on the server. Your Groq API key is never exposed.</p>
+    </footer>
+
+    <script src="/static/app.js?v=3" defer></script>
+  </body>
+</html>

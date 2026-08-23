@@ -1,0 +1,23 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+pytest-cache-files-*/
+tests/.pytest-tmp/
+tests/.datascrub-test-work/
+.runtime-temp/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+scrubbed_output.txt
+postgres_data/
+
+# Real statements are always local and never committed.
+data/
+Data/
